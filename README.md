@@ -530,9 +530,30 @@ Tests run sequentially because the mock server uses static lifecycle state.
 
 ### CI/CD Status
 
-GitHub Actions configuration is complete.
+The GitHub Actions workflow has been successfully executed
+and verified in the Ubuntu CI environment.
 
-Remote workflow execution verification is pending.
+| Execution Metric | Result |
+|---|---|
+| CI Platform | GitHub Actions |
+| Operating System | Ubuntu |
+| Java Version | 21 |
+| Browser | Google Chrome |
+| Execution Mode | Headless |
+| Total Tests | 18 |
+| Passed | 18 |
+| Failed | 0 |
+| Skipped | 0 |
+| Success Rate | 100% |
+| Initial CI Build Duration | 56 seconds |
+| Build Status | SUCCESSFUL |
+
+All automated test scenarios passed successfully in both
+the local Windows environment and the remote Ubuntu
+CI environment.
+
+[View GitHub Actions Execution](https://github.com/JoydutBag/oms-automation/actions)
+
 
 ## Test Strategy
 
@@ -643,4 +664,5 @@ The implementation covers critical business workflows, API validation, negative 
 
 The framework is designed to be easy to execute, maintain and extend while clearly documenting its assumptions and limitations.
 
-All 18 automated test scenarios have been successfully verified in the local environment.
+All 18 automated test scenarios have been successfully verified in both the local Windows environment and the
+GitHub Actions Ubuntu CI environment, achieving a 100% test success rate.
