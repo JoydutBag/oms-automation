@@ -1,0 +1,53 @@
+
+plugins {
+    id 'java'
+}
+
+group = 'com.fleetpanda'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Selenium UI Automation
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.27.0'
+
+    // API Automation
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+
+    // JUnit 5
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.3'
+
+    // Jackson for JSON handling
+    testImplementation 'com.fasterxml.jackson.core:jackson-databind:2.18.1'
+
+    // H2 for simulated database validation
+    testImplementation 'com.h2database:h2:2.3.232'
+    // Mock API Server
+    testImplementation 'org.wiremock:wiremock-standalone:3.9.1'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+
+    systemProperty "headless",
+            providers.gradleProperty("headless").getOrElse("true")
+
+    systemProperty "demoDelay",
+            providers.gradleProperty("demoDelay").getOrElse("0")
+
+    maxParallelForks = 1
+
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+    }
+}

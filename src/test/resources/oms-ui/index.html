@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FleetPanda OMS Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        section {
+            border: 1px solid #ccc;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        input, select, button {
+            display: block;
+            margin: 10px 0;
+            padding: 8px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        #orderSection, #paymentSection, #confirmationSection {
+            display: none;
+        }
+
+        .message {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<h1>FleetPanda Order Management</h1>
+
+<section id="loginSection">
+    <h2>1. User Login</h2>
+    <input id="username" placeholder="Username">
+    <input id="password" type="password" placeholder="Password">
+    <button id="loginButton" onclick="login()">Login</button>
+    <p id="errorMessage" class="message"></p>
+</section>
+
+<section id="orderSection">
+    <h2>2. Create Order</h2>
+    <select id="product">
+        <option value="">Select Product</option>
+        <option value="Laptop">Laptop</option>
+        <option value="Mobile">Mobile</option>
+    </select>
+    <input id="quantity" type="number" min="1" placeholder="Quantity">
+    <button id="createOrderButton" onclick="createOrder()">Create Order</button>
+    <p id="orderMessage"></p>
+</section>
+
+<section id="paymentSection">
+    <h2>3. Process Payment</h2>
+    <select id="paymentMethod">
+        <option value="">Select Payment Result</option>
+        <option value="SUCCESS">Successful Payment</option>
+        <option value="FAILURE">Failed Payment</option>
+    </select>
+    <button id="payButton" onclick="processPayment()">Pay</button>
+    <p id="paymentMessage"></p>
+</section>
+
+<section id="confirmationSection">
+    <h2>4. Order Confirmation</h2>
+    <p id="confirmationMessage"></p>
+    <p>Order ID: <span id="orderId"></span></p>
+    <p>Order Status: <span id="orderStatus"></span></p>
+</section>
+
+<script>
+    let currentOrderId = null;
+
+    function login() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+
+        if (username === "qa_user" && password === "Password123") {
+            document.getElementById("errorMessage").innerText = "";
+            document.getElementById("orderSection").style.display = "block";
+        } else {
+            document.getElementById("errorMessage").innerText =
+                "Invalid username or password";
+        }
+    }
+
+    function createOrder() {
+        const product = document.getElementById("product").value;
+        const quantity = Number(document.getElementById("quantity").value);
+
+        if (!product || !Number.isInteger(quantity) || quantity <= 0) {
+            document.getElementById("orderMessage").innerText =
+                "Please select a product and enter a valid quantity";
+            return;
+        }
+
+        currentOrderId = "ORD-" + Date.now();
+
+        document.getElementById("orderMessage").innerText =
+            "Order created successfully";
+
+        document.getElementById("paymentSection").style.display = "block";
+    }
+
+    function processPayment() {
+        const paymentResult =
+            document.getElementById("paymentMethod").value;
+
+        if (!paymentResult) {
+            document.getElementById("paymentMessage").innerText =
+                "Please select a payment result";
+            return;
+        }
+
+        document.getElementById("confirmationSection").style.display = "block";
+
+        if (paymentResult === "SUCCESS") {
+            document.getElementById("paymentMessage").innerText =
+                "Payment successful";
+
+            document.getElementById("confirmationMessage").innerText =
+                "Order confirmed successfully";
+
+            document.getElementById("orderStatus").innerText = "CONFIRMED";
+        } else {
+            document.getElementById("paymentMessage").innerText =
+                "Payment failed";
+
+            document.getElementById("confirmationMessage").innerText =
+                "Order could not be confirmed";
+
+            document.getElementById("orderStatus").innerText = "PAYMENT_FAILED";
+        }
+
+        document.getElementById("orderId").innerText = currentOrderId;
+    }
+</script>
+
+</body>
+</html>
